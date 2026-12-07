@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wyser Homes RD · Leonardo Blanco, Broker Inmobiliario en Punta Cana y Cap Cana</title>
+<meta name="description" content="Compra, vende o administra tu propiedad en Punta Cana y Cap Cana con Leonardo Blanco, broker de Wyser Homes RD. Precios de lista claros y estatus CONFOTUR verificado proyecto por proyecto.">
+<meta property="og:title" content="Wyser Homes RD · Punta Cana y Cap Cana">
+<meta property="og:description" content="Leonardo Blanco, Broker Inmobiliario. Villa en Las Iguanas, Cap Cana · 4 hab. · US$1,400,000.">
+<meta property="og:image" content="https://wyserhomesrd.com/img/exterior.jpg">
+<meta property="og:url" content="https://wyserhomesrd.com/">
+<meta property="og:type" content="website">
+<link rel="icon" href="img/logo-rd.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0B1F3A;--blue:#1E5AA8;--orange:#F28C28;--ink:#1b2433;--muted:#5b6678;--bg:#f6f8fb;--line:#e3e8ef}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font:16px/1.6 Inter,system-ui,sans-serif;color:var(--ink);background:#fff}
+a{color:inherit}
+img{max-width:100%;display:block}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+h1,h2,h3{font-family:Montserrat,sans-serif;line-height:1.15;color:var(--navy)}
+h2{font-size:clamp(26px,3.4vw,36px);margin-bottom:14px}
+.kick{font:700 13px Montserrat,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--orange);margin-bottom:10px}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--orange);color:var(--navy);font:800 16px Montserrat,sans-serif;padding:15px 26px;border-radius:999px;text-decoration:none;transition:transform .15s}
+.btn:hover{transform:translateY(-1px)}
+.btn.ghost{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.6)}
+.btn svg{width:20px;height:20px}
+header{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:70px;gap:16px}
+header img{height:38px;width:auto}
+header nav{display:flex;gap:26px;font-weight:500;font-size:15px}
+header nav a{text-decoration:none;color:var(--muted)}header nav a:hover{color:var(--navy)}
+header .btn{padding:10px 18px;font-size:14px}
+.hero{background:radial-gradient(110% 90% at 85% 0%,#1E5AA8 0%,#0B1F3A 62%);color:#fff;padding:84px 0 92px}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
+.hero h1{color:#fff;font-size:clamp(34px,5vw,56px);margin-bottom:18px}
+.hero p{font-size:18px;color:#d7e2f2;max-width:540px}
+.hero ul{list-style:none;margin:26px 0 32px}
+.hero li{padding-left:34px;position:relative;margin:10px 0;color:#eef3fa}
+.hero li:before{content:"✓";position:absolute;left:0;top:1px;width:22px;height:22px;border-radius:50%;background:var(--orange);color:var(--navy);font:800 13px/22px Montserrat;text-align:center}
+.hero .cta{display:flex;gap:14px;flex-wrap:wrap}
+.hero figure{border-radius:22px;overflow:hidden;box-shadow:0 30px 60px rgba(0,0,0,.35);position:relative}
+.hero figure img{aspect-ratio:4/3.4;object-fit:cover;width:100%}
+.hero figcaption{position:absolute;left:16px;bottom:16px;right:16px;background:rgba(11,31,58,.88);border-radius:14px;padding:14px 16px;font-size:14px}
+.hero figcaption b{display:block;font:700 17px Montserrat;color:#fff}
+section{padding:84px 0}
+.alt{background:var(--bg)}
+.listing{display:grid;grid-template-columns:1.25fr .75fr;gap:40px;align-items:start}
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.gallery img{width:100%;height:100%;object-fit:cover;border-radius:12px;cursor:zoom-in;aspect-ratio:1}
+.gallery img:first-child{grid-column:span 3;aspect-ratio:16/9}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:28px;position:sticky;top:90px}
+.tag{display:inline-block;background:var(--navy);color:#fff;font:700 12px Montserrat;letter-spacing:.1em;padding:6px 12px;border-radius:999px;margin-bottom:14px}
+.price{font:800 34px Montserrat;color:var(--navy);margin:8px 0 18px}
+.specs{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line);border-radius:12px;margin-bottom:20px}
+.specs div{padding:12px;text-align:center;border-right:1px solid var(--line)}.specs div:last-child{border:0}
+.specs b{display:block;font:800 20px Montserrat;color:var(--navy)}.specs span{font-size:13px;color:var(--muted)}
+.card p{color:var(--muted);margin-bottom:22px}
+.card .btn{width:100%;justify-content:center}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:34px}
+.box{background:#fff;border:1px solid var(--line);border-radius:18px;padding:28px}
+.box h3{font-size:19px;margin-bottom:8px}.box p{color:var(--muted);font-size:15px}
+.box .ic{width:44px;height:44px;border-radius:12px;background:rgba(242,140,40,.14);color:var(--orange);display:grid;place-items:center;margin-bottom:16px;font:800 18px Montserrat}
+.lead{color:var(--muted);max-width:680px;font-size:17px}
+.zones{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:34px}
+.zone{border-radius:18px;padding:30px;color:#fff;background:linear-gradient(160deg,#1E5AA8,#0B1F3A)}
+.zone h3{color:#fff;font-size:22px;margin-bottom:12px}
+.zone ul{list-style:none}.zone li{padding:6px 0 6px 22px;position:relative;color:#dfe8f5}
+.zone li:before{content:"";position:absolute;left:0;top:15px;width:8px;height:8px;border-radius:50%;background:var(--orange)}
+.about{display:grid;grid-template-columns:.8fr 1.2fr;gap:48px;align-items:center}
+.about .badge{background:var(--navy);color:#fff;border-radius:22px;padding:36px}
+.about .badge b{display:block;font:800 44px Montserrat;color:var(--orange)}
+.about .badge p{color:#cfdbec;margin-bottom:22px}.about .badge p:last-child{margin:0}
+.about p.lead+p.lead{margin-top:14px}
+.contact{background:radial-gradient(120% 100% at 90% 0%,#1E5AA8 0%,#0B1F3A 60%);color:#fff;text-align:center}
+.contact h2{color:#fff}.contact p{color:#d7e2f2;max-width:620px;margin:0 auto 28px}
+.contact .cta{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.contact small{display:block;margin-top:26px;color:#aebbd0}
+footer{background:#fff;padding:28px 0;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+footer img{height:34px;width:auto}
+.wa-float{position:fixed;right:18px;bottom:18px;z-index:30;width:58px;height:58px;border-radius:50%;background:#25D366;display:grid;place-items:center;box-shadow:0 10px 24px rgba(0,0,0,.25)}
+.wa-float svg{width:30px;height:30px;fill:#fff}
+dialog{border:0;padding:0;background:transparent;max-width:94vw;max-height:92vh;margin:auto}
+dialog::backdrop{background:rgba(5,12,24,.88)}
+dialog img{max-height:88vh;border-radius:12px}
+@media (max-width:900px){
+ header nav{display:none}
+ .hero .wrap,.listing,.about,.zones{grid-template-columns:1fr}
+ .grid3{grid-template-columns:1fr}
+ .card{position:static}
+ section{padding:60px 0}.hero{padding:56px 0 64px}
+}
+@media (max-width:480px){header .btn span{display:none}header img{height:30px}}
+</style>
+</head>
+<body>
+
+<header><div class="wrap">
+ <a href="#"><img src="img/logo-rd.png" alt="Wyser Homes RD"></a>
+ <nav><a href="#propiedad">Propiedad destacada</a><a href="#servicios">Cómo te ayudo</a><a href="#zonas">Zonas</a><a href="#sobre">Sobre mí</a></nav>
+ <a class="btn" href="https://wa.me/18092068140?text=Hola%20Leonardo%2C%20vi%20tu%20sitio%20web%20y%20quiero%20informaci%C3%B3n" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.2-.7-2.7-1.1-4.4-3.9-4.6-4.1-.1-.2-1.1-1.4-1.1-2.7s.7-1.9.9-2.2c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.3.3c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.1.1.6-.1 1.2z"/></svg><span>WhatsApp</span></a>
+</div></header>
+
+<section class="hero"><div class="wrap">
+ <div>
+  <div class="kick">Punta Cana · Cap Cana · Bávaro</div>
+  <h1>Compra en República Dominicana con información clara, antes de firmar</h1>
+  <p>Soy Leonardo Blanco, broker de Wyser Homes RD. Te ayudo a encontrar, comparar y comprar la propiedad correcta, vivas aquí o en el exterior.</p>
+  <ul>
+   <li>Precios de lista claros, sin sorpresas</li>
+   <li>Estatus CONFOTUR verificado proyecto por proyecto</li>
+   <li>Acompañamiento desde la búsqueda hasta el cierre</li>
+  </ul>
+  <div class="cta">
+   <a class="btn" href="https://wa.me/18092068140?text=Hola%20Leonardo%2C%20estoy%20buscando%20propiedad%20en%20RD" target="_blank" rel="noopener">Escríbeme por WhatsApp</a>
+   <a class="btn ghost" href="#propiedad">Ver propiedad destacada</a>
+  </div>
+ </div>
+ <figure>
+  <img src="img/exterior.jpg" alt="Villa en Las Iguanas, Cap Cana" loading="eager">
+  <figcaption><b>Villa en Las Iguanas, Cap Cana</b>4 hab. · 5.5 baños · 440 m² · US$1,400,000</figcaption>
+ </figure>
+</div></section>
+
+<section id="propiedad"><div class="wrap">
+ <div class="kick">Propiedad destacada</div>
+ <h2>Villa en Las Iguanas, Cap Cana</h2>
+ <p class="lead" style="margin-bottom:30px">Piscina, terraza techada para comer afuera y espacios amplios con mucha luz natural, dentro de Cap Cana.</p>
+ <div class="listing">
+  <div class="gallery">
+   <img src="img/exterior.jpg" alt="Fachada y piscina" loading="lazy">
+   <img src="img/sala.jpg" alt="Sala y comedor" loading="lazy">
+   <img src="img/cocina.jpg" alt="Cocina" loading="lazy">
+   <img src="img/terraza.jpg" alt="Terraza techada junto a la piscina" loading="lazy">
+   <img src="img/terraza2.jpg" alt="Terraza exterior" loading="lazy">
+   <img src="img/habitacion.jpg" alt="Habitación" loading="lazy">
+   <img src="img/estar.jpg" alt="Sala de estar" loading="lazy">
+  </div>
+  <aside class="card">
+   <span class="tag">EN VENTA</span>
+   <h3 style="font-size:20px">Las Iguanas, Cap Cana</h3>
+   <div class="price">US$1,400,000</div>
+   <div class="specs"><div><b>4</b><span>Habitaciones</span></div><div><b>5.5</b><span>Baños</span></div><div><b>440</b><span>m²</span></div></div>
+   <p>¿Quieres verla en persona, recibir más fotos o los detalles completos? Escríbeme y coordinamos tu visita.</p>
+   <a class="btn" href="https://wa.me/18092068140?text=Hola%20Leonardo%2C%20me%20interesa%20la%20villa%20en%20Las%20Iguanas%2C%20Cap%20Cana" target="_blank" rel="noopener">Agendar visita por WhatsApp</a>
+  </aside>
+ </div>
+</div></section>
+
+<section id="servicios" class="alt"><div class="wrap">
+ <div class="kick">Cómo te ayudo</div>
+ <h2>Una sola persona responsable de tu compra</h2>
+ <p class="lead">Trabajo de forma directa con cada cliente: tú hablas conmigo desde el primer mensaje hasta la entrega de llaves.</p>
+ <div class="grid3">
+  <div class="box"><div class="ic">1</div><h3>Comprar para vivir, vacacionar o rentar</h3><p>Te armo una lista según tu presupuesto, la zona y para qué quieres la propiedad, con precios de lista claros.</p></div>
+  <div class="box"><div class="ic">2</div><h3>Comprar desde el exterior</h3><p>No necesitas residencia para comprar. Te explico el proceso a distancia: poder notarial, verificación del inmueble y registro del título a tu nombre.</p></div>
+  <div class="box"><div class="ic">3</div><h3>Vender o administrar tu propiedad</h3><p>Si ya tienes una propiedad en la zona, te ayudo a venderla o a administrarla.</p></div>
+ </div>
+</div></section>
+
+<section id="zonas"><div class="wrap">
+ <div class="kick">Zonas</div>
+ <h2>Punta Cana o Cap Cana: ¿cuál va contigo?</h2>
+ <p class="lead">La zona correcta depende de para qué compras. Estas son las diferencias principales.</p>
+ <div class="zones">
+  <div class="zone"><h3>Cap Cana</h3><ul><li>Urbanización privada con acceso controlado</li><li>Marina Cap Cana y campo de golf Punta Espada</li><li>Playa Juanillo</li><li>Menos densidad; en general, precios más altos</li></ul></div>
+  <div class="zone"><h3>Punta Cana / Bávaro</h3><ul><li>Zona abierta y con más movimiento</li><li>Mayor concentración de hoteles, restaurantes y comercios</li><li>Más proyectos y rangos de precio para comparar</li><li>Más servicios cerca</li></ul></div>
+ </div>
+</div></section>
+
+<section id="sobre" class="alt"><div class="wrap about">
+ <div class="badge">
+  <b>+20 años</b><p>de Wyser Homes en el mercado inmobiliario de Florida.</p>
+  <b>RD</b><p>Ventas y administración de propiedades en Punta Cana y Cap Cana.</p>
+ </div>
+ <div>
+  <div class="kick">Sobre mí</div>
+  <h2>Leonardo Blanco, Broker Inmobiliario</h2>
+  <p class="lead">Soy broker licenciado en Florida. Con Wyser Homes RD llevo a Punta Cana y Cap Cana la misma forma de trabajar de Wyser Homes en Florida: información clara, documentos verificados y respuesta rápida.</p>
+  <p class="lead">Atiendo a compradores locales y de la diáspora que quieren invertir, vacacionar o vivir en República Dominicana.</p>
+ </div>
+</div></section>
+
+<section class="contact" id="contacto"><div class="wrap">
+ <div class="kick">Hablemos</div>
+ <h2>Cuéntame qué buscas</h2>
+ <p>Escríbeme tu presupuesto, la zona que te interesa y para qué quieres la propiedad. Te respondo personalmente.</p>
+ <div class="cta">
+  <a class="btn" href="https://wa.me/18092068140?text=Hola%20Leonardo%2C%20quiero%20informaci%C3%B3n" target="_blank" rel="noopener">WhatsApp 809-206-8140</a>
+  <a class="btn ghost" href="mailto:info@wyserhomesrd.com">info@wyserhomesrd.com</a>
+ </div>
+ <small>Instagram: <a href="https://www.instagram.com/leonardoblancobroker/" target="_blank" rel="noopener">@leonardoblancobroker</a></small>
+</div></section>
+
+<footer><div class="wrap">
+ <img src="img/logo-rd.png" alt="Wyser Homes RD">
+ <span>© 2026 Wyser Homes RD · Leonardo Blanco, Broker Inmobiliario</span>
+</div></footer>
+
+<a class="wa-float" href="https://wa.me/18092068140?text=Hola%20Leonardo" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.2-.7-2.7-1.1-4.4-3.9-4.6-4.1-.1-.2-1.1-1.4-1.1-2.7s.7-1.9.9-2.2c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.3.3c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.1.1.6-.1 1.2z"/></svg></a>
+
+<dialog id="lb"><img alt=""></dialog>
+<script>
+const lb=document.getElementById('lb');
+document.querySelectorAll('.gallery img').forEach(i=>i.addEventListener('click',()=>{lb.querySelector('img').src=i.src;lb.querySelector('img').alt=i.alt;lb.showModal();}));
+lb.addEventListener('click',()=>lb.close());
+</script>
+</body>
+</html>
