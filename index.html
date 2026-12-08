@@ -28,6 +28,7 @@ h2{font-size:clamp(26px,3.4vw,36px);margin-bottom:14px}
 .btn:hover{transform:translateY(-1px)}
 .btn.ghost{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.6)}
 .btn svg{width:20px;height:20px}
+.btn.ghost-dark{background:transparent;color:var(--navy);border:2px solid var(--navy)}
 header{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line)}
 header .wrap{display:flex;align-items:center;justify-content:space-between;height:70px;gap:16px}
 header img{height:38px;width:auto}
@@ -79,6 +80,18 @@ section{padding:84px 0}
 .contact h2{color:#fff}.contact p{color:#d7e2f2;max-width:620px;margin:0 auto 28px}
 .contact .cta{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
 .contact small{display:block;margin-top:26px;color:#aebbd0}
+.lead{max-width:560px;margin:0 auto;text-align:left;background:#fff;border-radius:20px;padding:28px;display:grid;gap:14px;color:var(--ink)}
+.lead label{display:grid;gap:6px;font:600 14px Inter,sans-serif;color:var(--navy)}
+.lead input,.lead select{font:16px Inter,sans-serif;padding:13px 14px;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);width:100%}
+.lead input:focus,.lead select:focus{outline:2px solid var(--blue);border-color:var(--blue)}
+.lead .btn{justify-content:center;border:0;cursor:pointer;width:100%}
+.lead .btn[disabled]{opacity:.6;cursor:wait}
+.lead .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.lf-msg{min-height:1.2em;margin:0;font-weight:600;color:var(--navy)}
+.contact .lf-msg.err{color:#b42318}.contact .lf-msg.ok{color:#0f7b3f}.contact .lf-msg{color:var(--navy)}
+.lf-note{margin:0;font-size:14px;color:var(--muted)}
+.lf-legal{margin:0;font-size:12.5px;color:var(--muted)}
+.contact .lead p{color:var(--muted);margin:0}
 footer{background:#fff;padding:28px 0;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
 footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
 footer img{height:34px;width:auto}
@@ -147,6 +160,7 @@ dialog img{max-height:88vh;border-radius:12px}
    <div class="specs"><div><b>4</b><span>Habitaciones</span></div><div><b>5.5</b><span>Baños</span></div><div><b>440</b><span>m²</span></div></div>
    <p>¿Quieres verla en persona, recibir más fotos o los detalles completos? Escríbeme y coordinamos tu visita.</p>
    <a class="btn" href="https://wa.me/18092068140?text=Hola%20Leonardo%2C%20me%20interesa%20la%20villa%20en%20Las%20Iguanas%2C%20Cap%20Cana" target="_blank" rel="noopener">Agendar visita por WhatsApp</a>
+   <a class="btn ghost-dark" href="#contacto" data-listing="Villa en Las Iguanas, Cap Cana" style="margin-top:10px">Pedir información</a>
   </aside>
  </div>
 </div></section>
@@ -188,12 +202,31 @@ dialog img{max-height:88vh;border-radius:12px}
 <section class="contact" id="contacto"><div class="wrap">
  <div class="kick">Hablemos</div>
  <h2>Cuéntame qué buscas</h2>
- <p>Escríbeme tu presupuesto, la zona que te interesa y para qué quieres la propiedad. Te respondo personalmente.</p>
- <div class="cta">
-  <a class="btn" href="https://wa.me/18092068140?text=Hola%20Leonardo%2C%20quiero%20informaci%C3%B3n" target="_blank" rel="noopener">WhatsApp 809-206-8140</a>
-  <a class="btn ghost" href="mailto:info@wyserhomesrd.com">info@wyserhomesrd.com</a>
+ <p>Déjame tus datos y te respondo personalmente.</p>
+ <form id="leadform" class="lead" novalidate>
+  <input type="hidden" name="listing" id="lf-listing" value="">
+  <div class="hp" aria-hidden="true"><label>Sitio web <input name="website" tabindex="-1" autocomplete="off"></label></div>
+  <label>Nombre<input name="name" autocomplete="name" required maxlength="100"></label>
+  <label>WhatsApp o teléfono<input name="phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="40" placeholder="809-000-0000"></label>
+  <label>Email<input name="email" type="email" autocomplete="email" maxlength="160"></label>
+  <label>¿Qué te interesa?
+   <select name="purpose" required>
+    <option value="" disabled selected>Elige una opción</option>
+    <option value="vivir">Comprar para vivir</option>
+    <option value="vacacionar">Comprar para vacacionar</option>
+    <option value="rentar">Comprar para rentar</option>
+    <option value="vender">Vender mi propiedad</option>
+   </select>
+  </label>
+  <p class="lf-note" id="lf-listing-note" hidden></p>
+  <button class="btn" type="submit" id="lf-send">Enviar</button>
+  <p class="lf-msg" id="lf-msg" role="status" aria-live="polite"></p>
+  <p class="lf-legal">Al enviar, aceptas que te contacte por WhatsApp, teléfono o email sobre tu búsqueda.</p>
+ </form>
+ <div class="cta" style="margin-top:26px">
+  <a class="btn ghost" href="https://wa.me/18092068140?text=Hola%20Leonardo%2C%20quiero%20informaci%C3%B3n" target="_blank" rel="noopener">O escríbeme por WhatsApp</a>
  </div>
- <small>Instagram: <a href="https://www.instagram.com/leonardoblancobroker/" target="_blank" rel="noopener">@leonardoblancobroker</a></small>
+ <small>info@wyserhomesrd.com · Instagram: <a href="https://www.instagram.com/leonardoblancobroker/" target="_blank" rel="noopener">@leonardoblancobroker</a></small>
 </div></section>
 
 <footer><div class="wrap">
@@ -208,6 +241,39 @@ dialog img{max-height:88vh;border-radius:12px}
 const lb=document.getElementById('lb');
 document.querySelectorAll('.gallery img').forEach(i=>i.addEventListener('click',()=>{lb.querySelector('img').src=i.src;lb.querySelector('img').alt=i.alt;lb.showModal();}));
 lb.addEventListener('click',()=>lb.close());
+</script>
+<script>
+(function(){
+ var API="https://api.wyserhomesrd.com/public/lead";
+ var f=document.getElementById("leadform"), msg=document.getElementById("lf-msg"), btn=document.getElementById("lf-send");
+ var shown=Date.now();
+ var WA='<a href="https://wa.me/18092068140" target="_blank" rel="noopener">WhatsApp 809-206-8140</a>';
+ document.querySelectorAll("[data-listing]").forEach(function(a){a.addEventListener("click",function(){
+  document.getElementById("lf-listing").value=a.getAttribute("data-listing");
+  var n=document.getElementById("lf-listing-note"); n.textContent="Sobre: "+a.getAttribute("data-listing"); n.hidden=false;
+  var s=f.querySelector("select[name=purpose]"); if(!s.value) s.value="vacacionar";
+  setTimeout(function(){f.querySelector("input[name=name]").focus({preventScroll:true});},400);
+ });});
+ function say(t,cls,html){msg.className="lf-msg "+(cls||""); if(html) msg.innerHTML=t; else msg.textContent=t;}
+ f.addEventListener("submit",function(e){
+  e.preventDefault();
+  var d={}; new FormData(f).forEach(function(v,k){d[k]=String(v).trim();});
+  if(d.name.length<2) return say("Escribe tu nombre.","err");
+  if(!d.phone && !d.email) return say("Déjame un WhatsApp/teléfono o un email.","err");
+  if(d.email && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(d.email)) return say("Revisa tu email.","err");
+  if(!d.purpose) return say("Elige qué te interesa.","err");
+  d.t=shown; d.page=location.href.slice(0,200); d.lang=(navigator.language||"es").slice(0,2);
+  btn.disabled=true; say("Enviando…");
+  fetch(API,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(d)})
+   .then(function(r){return r.json().catch(function(){return {ok:false};}).then(function(j){return {r:r,j:j};});})
+   .then(function(x){
+    if(x.r.ok && x.j.ok){ f.reset(); document.getElementById("lf-listing-note").hidden=true; say("¡Gracias! Recibí tus datos y te escribo pronto. Si es urgente, escríbeme por "+WA+".","ok",true); if(window.gtag) gtag("event","generate_lead"); }
+    else { var em=String(x.j.error||"No se pudo enviar.").replace(/[<>&]/g,""); say(em+(/WhatsApp/.test(em)?"":" Escríbeme por "+WA+"."),"err",true); }
+   })
+   .catch(function(){ say("No se pudo enviar desde aquí. Escríbeme por "+WA+".","err",true); })
+   .then(function(){ btn.disabled=false; });
+ });
+})();
 </script>
 </body>
 </html>
