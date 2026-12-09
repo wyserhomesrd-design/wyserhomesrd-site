@@ -23,9 +23,9 @@ document.querySelectorAll("form.leadform").forEach(function(f){
 });
 var F=document.getElementById("filters");
 if(F){var R=document.getElementById("results"),cards=[].slice.call(R.children),cnt=document.getElementById("count"),emp=document.getElementById("empty");
- var q=new URLSearchParams(location.search);["zona","tipo","min","max","hab","orden"].forEach(function(k){if(q.get(k)&&F.elements[k])F.elements[k].value=q.get(k)});
- function run(push){var v={};["zona","tipo","min","max","hab","orden"].forEach(function(k){v[k]=F.elements[k].value});
-  var shownN=0;cards.forEach(function(c){var p=+c.dataset.price,ok=(!v.zona||c.dataset.zone===v.zona)&&(!v.tipo||c.dataset.type===v.tipo)&&(!v.min||p>=+v.min)&&(!v.max||p<=+v.max)&&(!v.hab||+c.dataset.beds>=+v.hab);c.hidden=!ok;if(ok)shownN++});
+ var q=new URLSearchParams(location.search);["op","zona","tipo","min","max","hab","orden"].forEach(function(k){if(q.get(k)&&F.elements[k])F.elements[k].value=q.get(k)});
+ function run(push){var v={};["op","zona","tipo","min","max","hab","orden"].forEach(function(k){v[k]=F.elements[k]?F.elements[k].value:""});
+  var shownN=0;cards.forEach(function(c){var p=+c.dataset.price,ok=(!v.op||c.dataset.op===v.op)&&(!(v.min||v.max)||c.dataset.op!=="rent"||v.op==="rent")&&(!v.zona||c.dataset.zone===v.zona)&&(!v.tipo||c.dataset.type===v.tipo)&&(!v.min||p>=+v.min)&&(!v.max||p<=+v.max)&&(!v.hab||+c.dataset.beds>=+v.hab);c.hidden=!ok;if(ok)shownN++});
   var s=cards.slice().sort(function(a,b){return v.orden==="low"?a.dataset.price-b.dataset.price:v.orden==="high"?b.dataset.price-a.dataset.price:String(b.dataset.date).localeCompare(a.dataset.date)});s.forEach(function(c){R.appendChild(c)});
   cnt.textContent=cnt.dataset[shownN===1?"one":"many"].replace(/^\d+/,shownN);emp.hidden=shownN>0;
   if(push){var p=new URLSearchParams();Object.keys(v).forEach(function(k){if(v[k]&&!(k==="orden"&&v[k]==="new"))p.set(k,v[k])});history.replaceState(null,"",location.pathname+(p.toString()?"?"+p:""))}}
