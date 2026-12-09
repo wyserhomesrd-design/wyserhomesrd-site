@@ -21,6 +21,9 @@ document.querySelectorAll("form.leadform").forEach(function(f){
   .catch(function(){say((es?"No se pudo enviar desde aquí. Escríbeme por ":"Could not send from here. Message me on ")+WA+".","err",true)})
   .then(function(){btn.disabled=false})});
 });
+document.querySelectorAll("form.search").forEach(function(S){var mx=S.elements.max;if(!mx||!mx.dataset.rent)return;
+ function sw(){var r=S.querySelector('input[name="op"]:checked');r=r&&r.value==="rent";var first=mx.options[0].outerHTML;mx.innerHTML=first+(r?mx.dataset.rent:mx.dataset.sale)}
+ S.addEventListener("change",function(e){if(e.target.name==="op")sw()})});
 var F=document.getElementById("filters");
 if(F){var R=document.getElementById("results"),cards=[].slice.call(R.children),cnt=document.getElementById("count"),emp=document.getElementById("empty");
  var q=new URLSearchParams(location.search);["op","zona","tipo","min","max","hab","orden"].forEach(function(k){if(q.get(k)&&F.elements[k])F.elements[k].value=q.get(k)});
@@ -30,6 +33,7 @@ if(F){var R=document.getElementById("results"),cards=[].slice.call(R.children),c
   cnt.textContent=cnt.dataset[shownN===1?"one":"many"].replace(/^\d+/,shownN);emp.hidden=shownN>0;
   if(push){var p=new URLSearchParams();Object.keys(v).forEach(function(k){if(v[k]&&!(k==="orden"&&v[k]==="new"))p.set(k,v[k])});history.replaceState(null,"",location.pathname+(p.toString()?"?"+p:""))}}
  F.addEventListener("change",function(){run(true)});F.addEventListener("input",function(e){if(e.target.type==="number")run(true)});
+ F.addEventListener("submit",function(e){e.preventDefault();run(true);document.getElementById("res").scrollIntoView({behavior:"smooth",block:"start"})});
  document.getElementById("clear").addEventListener("click",function(){F.reset();run(true)});run(false)}
 document.querySelectorAll(".calc").forEach(function(c){var out=c.parentNode.querySelector("[data-out]");
  function calc(){var P=+c.p.value,d=+c.d.value/100,r=+c.r.value/1200,n=+c.y.value*12,L=P*(1-d);var m=r?L*r/(1-Math.pow(1+r,-n)):L/n;out.textContent=isFinite(m)&&m>0?"US$"+Math.round(m).toLocaleString("en-US"):"—"}
