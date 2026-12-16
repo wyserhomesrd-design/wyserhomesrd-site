@@ -95,7 +95,7 @@ document.querySelectorAll(".book[data-slug]").forEach(function(box){
   btn.disabled=true;say(T.sending);
   fetch(S.stays+encodeURIComponent(slug)+"/request",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(d)})
   .then(function(r){return r.json().catch(function(){return{ok:false}}).then(function(j){return{r:r,j:j}})})
-  .then(function(x){if(x.r.ok&&x.j.ok){body.innerHTML='<p class="bk-msg ok">'+esc(T.ok.replace("{h}",x.j.holdHours||24))+'</p>';if(window.gtag)gtag("event","generate_lead")}
+  .then(function(x){if(x.r.ok&&x.j.ok){body.innerHTML='<p class="bk-msg ok">'+esc(T.ok.replace("{h}",x.j.holdHours||24))+'</p>'+(x.j.idLink&&x.j.idLink.indexOf("https://")===0?'<p class="bk-note" style="text-align:left">'+esc(T.idWhy)+'</p><a class="btn wide" href="'+esc(x.j.idLink)+'" target="_blank" rel="noopener">'+esc(T.idBtn)+'</a>':'');if(window.gtag)gtag("event","generate_lead")}
    else{say(String(x.j.error||T.loadErr),"err");if(x.r.status===409){fetch(S.stays+encodeURIComponent(slug)+"?lang="+(es?"es":"en")).then(function(r){return r.json()}).then(function(j){if(j&&j.ok){B={};(j.blocked||[]).forEach(function(z){B[z]=1})}})}}})
   .catch(function(){say(T.loadErr,"err")}).then(function(){btn.disabled=false})}
 });
